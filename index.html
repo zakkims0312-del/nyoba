@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Farisa</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff9ecf,#ffcce0,#ffeaf4);
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:rgba(255,255,255,0.9);
+    width:90%;
+    max-width:500px;
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(255,105,180,.4);
+    z-index:10;
+}
+
+h1{
+    color:#ff4fa0;
+    margin-bottom:10px;
+}
+
+h2{
+    color:#ff69b4;
+    margin-bottom:15px;
+}
+
+img{
+    width:220px;
+    height:220px;
+    object-fit:cover;
+    border-radius:50%;
+    border:6px solid #ff69b4;
+    box-shadow:0 0 30px #ff69b4;
+    margin-bottom:15px;
+}
+
+p{
+    color:#555;
+    line-height:1.7;
+}
+
+button{
+    margin-top:20px;
+    background:#ff4fa0;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:30px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+.hidden{
+    display:none;
+    margin-top:20px;
+    color:#ff4fa0;
+    font-weight:bold;
+    font-size:18px;
+}
+
+.heart{
+    position:absolute;
+    color:#ff69b4;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+    from{
+        transform:translateY(-50px) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(720deg);
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="bg-blur"></div>
+<div class="bg-pink"></div>
+
+<div class="card">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+<h2>Farisa 💖</h2>
+<h3 id="countdown">🎂 Loading...</h3>
+<img src="farisa.jpg" alt="Farisa">
+
+<p>
+🌸 Selamat Ulang Tahun ke-14, Farisa! 🌸<br><br>
+
+Semoga di usia yang baru ini kamu selalu diberikan kesehatan,
+kebahagiaan, dan keberuntungan dalam setiap langkahmu.
+
+Tetaplah menjadi pribadi yang ceria, baik hati, dan penuh semangat.
+Semoga semua cita-cita dan impianmu bisa tercapai satu per satu.
+
+Hari ini adalah harimu, jadi nikmati setiap momen dan jangan lupa tersenyum ya! 💕✨
+</p>
+
+<button onclick="bukaHadiah()">
+🎁 Buka Hadiah
+</button>
+
+
+<div id="pesan" class="hidden">
+
+💌 Surat Rahasia Untuk Farisa 💌
+
+Terima kasih karena sudah menjadi pribadi yang baik,
+ceria, dan selalu membawa senyuman.
+
+Semoga di umur ke-14 ini semua impianmu
+pelan-pelan menjadi kenyataan.
+
+Jangan pernah ragu pada dirimu sendiri,
+karena kamu lebih hebat dari yang kamu kira.
+
+Selamat ulang tahun Farisa. 🌸💖✨
+
+
+
+</div>.<br>
+.<br><br>
+
+</div>
+
+</div>
+
+<audio id="musik">
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Hati jatuh
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💖";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+    heart.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(heart);
+}
+
+// Tombol hadiah
+function bukaHadiah(){
+
+    document.getElementById("pesan").style.display="block";
+
+    document.getElementById("musik").play();
+
+    for(let i=0;i<120;i++){
+
+        let conf=document.createElement("div");
+
+        conf.className="confetti";
+
+        conf.style.left=Math.random()*100+"vw";
+
+        conf.style.background=
+        ["#ff69b4","#ff1493","#ffc0cb","#ffb6c1","#ffffff"]
+        [Math.floor(Math.random()*5)];
+
+        document.body.appendChild(conf);
+
+        setTimeout(()=>{
+            conf.remove();
+        },3000);
+    }
+}document.getElementById("countdown").innerHTML=
+"💖 Farisa Genap 14 Tahun 💖";  
+</script>
+<script>
+for(let i=0;i<80;i++){
+let s=document.createElement("div");
+s.innerHTML="✨";
+s.style.position="fixed";
+s.style.left=Math.random()*100+"vw";
+s.style.top=Math.random()*100+"vh";
+s.style.fontSize=(10+Math.random()*15)+"px";
+s.style.animation=`twinkle ${1+Math.random()*3}s infinite`;
+document.body.appendChild(s);
+}
+</script>
+</body><div class="bg-blur"></div>
+<div class="bg-pink"></div>
+</html>
